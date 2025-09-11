@@ -1,0 +1,33 @@
+.cliente-card {
+  width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+
+  mat-card-header {
+    padding-bottom: 0;
+  }
+
+  mat-card-title {
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+
+  mat-card-content {
+    padding: 16px 24px;
+
+    mat-list-item {
+      padding: 4px 0;
+      font-size: 0.95rem;
+      strong {
+        width: 120px;
+        display: inline-block;
+      }
+    }
+  }
+
+  mat-card-actions {
+    padding: 12px 24px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

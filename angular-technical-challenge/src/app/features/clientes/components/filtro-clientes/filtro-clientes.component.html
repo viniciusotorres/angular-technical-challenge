@@ -1,0 +1,12 @@
+<div class="filtro-container">
+  <div class="input-container">
+    <input
+      type="text"
+      [(ngModel)]="termoFiltro"
+      (input)="aplicarFiltroTempo()"
+      (keyup.enter)="aplicarFiltro()"
+      placeholder="Filtrar clientes..."
+      class="filtro-input">
+    <mat-icon class="search-icon">search</mat-icon>
+  </div>
+</div>

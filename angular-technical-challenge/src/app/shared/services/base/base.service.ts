@@ -1,31 +1,27 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from "@angular/common/http";
-import {Observable} from "rxjs";
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root'
-})
 export class BaseService<T> {
-  constructor(protected http: HttpClient, protected api: string) { }
+  constructor(protected http: HttpClient, protected api: string) {}
 
-  listar(endpoint: string): Observable<T[]> {
-    return this.http.get<T[]>(`${this.api}/${endpoint}`);
+  listar(): Observable<T[]> {
+    return this.http.get<T[]>(this.api);
   }
 
-  buscarPorId(endpoint: string, id: number): Observable<T> {
-    return this.http.get<T>(`${this.api}/${endpoint}/${id}`);
+  buscarPorId(id: number): Observable<T> {
+    return this.http.get<T>(`${this.api}/${id}`);
   }
 
-  cadastrar(endpoint: string, item: T): Observable<T> {
-    return this.http.post<T>(`${this.api}/${endpoint}`, item);
+  cadastrar(item: T): Observable<T> {
+    return this.http.post<T>(this.api, item);
   }
 
-  atualizar(endpoint: string, id: number, item: T): Observable<T> {
-    return this.http.put<T>(`${this.api}/${endpoint}/${id}`, item);
+  atualizar(id: number, item: T): Observable<T> {
+    return this.http.put<T>(`${this.api}/${id}`, item);
   }
 
-  deletar(endpoint: string, id: number): Observable<void> {
-    return this.http.delete<void>(`${this.api}/${endpoint}/${id}`);
+  deletar(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.api}/${id}`);
   }
-
 }
