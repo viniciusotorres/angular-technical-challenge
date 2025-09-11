@@ -1,31 +1,77 @@
-<mat-card class="cliente-card">
-  <mat-card-header>
-    <mat-card-title>{{ data.nome }}</mat-card-title>
-  </mat-card-header>
+<div class="cliente-details-container">
+  <h2 mat-dialog-title>
+    <mat-icon>visibility</mat-icon>
+    Detalhes do Cliente
+  </h2>
 
-  <mat-card-content>
-    <mat-list>
-      <mat-list-item>
-        <strong>Email:</strong> {{ data.email }}
-      </mat-list-item>
-      <mat-list-item>
-        <strong>Telefone:</strong> {{ data.telefone }}
-      </mat-list-item>
-      @if (data.cnpj) {
-        <mat-list-item>
-          <strong>CNPJ:</strong> {{ data.cnpj }}
-        </mat-list-item>
-      }
-      <mat-list-item>
-        <strong>Criado em:</strong> {{ data.dataCriacao }}
-      </mat-list-item>
-      <mat-list-item>
-        <strong>Atualizado em:</strong> {{ data.dataAtualizacao }}
-      </mat-list-item>
-    </mat-list>
-  </mat-card-content>
+  <mat-dialog-content>
+    <div class="cliente-details">
+      <div class="detail-row">
+        <div class="detail-field full-width">
+          <div class="field-label">
+            <mat-icon>person</mat-icon>
+            <span>Nome</span>
+          </div>
+          <div class="field-value">{{ data.nome }}</div>
+        </div>
+      </div>
 
-  <mat-card-actions align="end">
-    <button mat-stroked-button color="primary" (click)="close()">Fechar</button>
-  </mat-card-actions>
-</mat-card>
+      <div class="detail-row">
+        <div class="detail-field full-width">
+          <div class="field-label">
+            <mat-icon>email</mat-icon>
+            <span>E-mail</span>
+          </div>
+          <div class="field-value">{{ data.email }}</div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-field half-width">
+          <div class="field-label">
+            <mat-icon>phone</mat-icon>
+            <span>Telefone</span>
+          </div>
+          <div class="field-value">{{ data.telefone }}</div>
+        </div>
+
+        @if (data.cnpj) {
+          <div class="detail-field half-width">
+            <div class="field-label">
+              <mat-icon>business</mat-icon>
+              <span>CNPJ</span>
+            </div>
+            <div class="field-value">{{ data.cnpj }}</div>
+          </div>
+        }
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-field half-width">
+          <div class="field-label">
+            <mat-icon>event</mat-icon>
+            <span>Criado em</span>
+          </div>
+          <div class="field-value">{{ data.dataCriacao | date:'dd/MM/yyyy HH:mm' }}</div>
+        </div>
+
+        <div class="detail-field half-width">
+          <div class="field-label">
+            <mat-icon>update</mat-icon>
+            <span>Última atualização</span>
+          </div>
+          <div class="field-value">{{ data.dataAtualizacao | date:'dd/MM/yyyy HH:mm' }}</div>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button
+      mat-button
+      (click)="close()">
+      <mat-icon>close</mat-icon>
+      Fechar
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,80 @@
+<div class="cliente-form-container">
+  <h2 mat-dialog-title>
+    <mat-icon>{{ isEdit ? 'edit' : 'person_add' }}</mat-icon>
+    {{ isEdit ? 'Editar Cliente' : 'Cadastrar Cliente' }}
+  </h2>
+
+  @if (clienteForm) {
+    <mat-dialog-content>
+      <form [formGroup]="clienteForm" class="cliente-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nome *</mat-label>
+            <input
+              matInput
+              formControlName="nome"
+              placeholder="Digite o nome do cliente">
+            <mat-icon matIconSuffix>person</mat-icon>
+            <mat-error>{{ getErrorMessage('nome') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>E-mail *</mat-label>
+            <input
+              matInput
+              formControlName="email"
+              type="email"
+              placeholder="Digite o e-mail do cliente">
+            <mat-icon matIconSuffix>email</mat-icon>
+            <mat-error>{{ getErrorMessage('email') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Telefone *</mat-label>
+            <input
+              matInput
+              formControlName="telefone"
+              placeholder="(00) 00000-0000"
+              (input)="formatTelefone($event)">
+            <mat-icon matIconSuffix>phone</mat-icon>
+            <mat-error>{{ getErrorMessage('telefone') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>CNPJ</mat-label>
+            <input
+              matInput
+              formControlName="cnpj"
+              placeholder="00.000.000/0000-00"
+              (input)="formatCnpj($event)">
+            <mat-icon matIconSuffix>business</mat-icon>
+            <mat-error>{{ getErrorMessage('cnpj') }}</mat-error>
+            <mat-hint>Opcional</mat-hint>
+          </mat-form-field>
+        </div>
+      </form>
+    </mat-dialog-content>
+  }
+
+  <mat-dialog-actions align="end">
+    <button
+      mat-button
+      type="button"
+      (click)="onCancel()">
+      Cancelar
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      (click)="onSubmit()"
+      [disabled]="clienteForm.invalid">
+      <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+      {{ isEdit ? 'Salvar' : 'Cadastrar' }}
+    </button>
+  </mat-dialog-actions>
+</div>

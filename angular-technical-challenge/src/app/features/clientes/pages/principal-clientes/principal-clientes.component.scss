@@ -5,84 +5,81 @@
 
   .header-section {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
-    flex-wrap: wrap;
+    height: 5rem;
 
     .titulo-section {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-
       h1 {
         margin: 0;
+        font-size: 20px;
+        font-weight: 700;
         color: #333;
-        font-size: 28px;
-        font-weight: 600;
       }
-
       .subtitle {
+        font-size: 12px;
         color: #666;
-        font-size: 14px;
-        margin-top: 4px;
+        margin-top: 2px;
+        font-weight: 400;
       }
     }
 
-    .filtro-botao-container {
+
+    .filtro-center {
+      flex: 1 1 0;
       display: flex;
-      flex-direction: column;
-      align-items: end;
-      gap: 12px;
+      justify-content: center;
+      min-width: 220px;
+    }
 
-      app-filtro-clientes {
-        flex: 1 1 auto;
-        .filtro-container {
-          margin: 0;
-          width: 100%;
-        }
-      }
+    button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      height: 40px;
 
-      button {
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-
-        mat-icon {
-          margin-right: 8px;
-        }
+      mat-icon {
+        margin-right: 8px;
       }
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     .header-section {
       flex-direction: column;
       align-items: stretch;
-      gap: 12px;
+      gap: 16px;
 
-      .filtro-botao-container {
-        flex-direction: column;
-        align-items: stretch;
+      .filtro-center {
+        justify-content: stretch;
+      }
 
-        button {
-          width: 100%;
-          justify-content: center;
-          margin-top: 8px;
-        }
+      button {
+        width: 100%;
+        justify-content: center;
       }
     }
   }
 
 
-  .lista-section {
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
+  @media (max-width: 900px) {
+    .header-section {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+
+      .filtro-botao-container {
+        button {
+          width: 100%;
+          margin-top: 8px;
+          margin-bottom: 8px;
+        }
+      }
+    }
   }
 }
-
 
 @media (max-width: 768px) {
   .principal-cliente-container {

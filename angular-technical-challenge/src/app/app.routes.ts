@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {AuthGuard} from "./core/guards/auth.guard";
 import {NoAuthGuard} from "./core/guards/no-auth.guard";
+import {NotFoundCommonComponent} from "./shared/components/not-found-common/not-found-common.component";
 
 export const routes: Routes = [
   {
@@ -18,4 +19,8 @@ export const routes: Routes = [
     loadChildren: () => import('./features/clientes/clientes.routes').then((m) => m.clientesRoutes),
     canActivate: [AuthGuard]
   },
+  {
+    path: '**',
+    component: NotFoundCommonComponent
+  }
 ];

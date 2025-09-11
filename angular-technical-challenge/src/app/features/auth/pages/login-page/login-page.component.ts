@@ -7,6 +7,7 @@ import {AuthService} from "../../services/auth/auth.service";
 import {delay, map} from 'rxjs';
 import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 import {CredencialLogin} from "../../interfaces/credencial.interface";
+import {ClienteService} from "../../../clientes/services/cliente/cliente.service";
 
 
 @Component({
@@ -17,7 +18,23 @@ import {CredencialLogin} from "../../interfaces/credencial.interface";
   styleUrl: './login-page.component.scss'
 })
 export class LoginPageComponent {
-  constructor(private authService: AuthService, private router: Router, private snackBar: MatSnackBar) {
+  constructor(private authService: AuthService, private router: Router, private snackBar: MatSnackBar, private clienteService: ClienteService) {
+  }
+
+  ngOnInit() {
+    this.testarRequisicaoSemToken();
+  }
+
+  testarRequisicaoSemToken() {
+    console.log('🔴 Testando requisição SEM token...');
+    this.clienteService.listarClientes().subscribe({
+      next: (clientes) => {
+        console.log('✅ GET /clientes funcionou (rota pública):', clientes);
+      },
+      error: (error) => {
+        console.error('❌ Erro na requisição:', error);
+      }
+    });
   }
 
   login(credentials: CredencialLogin) {

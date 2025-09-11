@@ -1,10 +1,11 @@
 import {Component, Inject} from '@angular/core';
 import {Cliente} from "../../interfaces/cliente.interface";
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
+import {MAT_DIALOG_DATA, MatDialogActions, MatDialogContent, MatDialogRef} from "@angular/material/dialog";
 import {MatCardModule} from "@angular/material/card";
 import {MatButtonModule} from "@angular/material/button";
 import {MatList, MatListItem} from "@angular/material/list";
 import {CommonModule} from "@angular/common";
+import {MatIcon} from "@angular/material/icon";
 
 @Component({
   selector: 'app-detalhes-cliente',
@@ -14,7 +15,10 @@ import {CommonModule} from "@angular/common";
     MatButtonModule,
     MatListItem,
     MatList,
-    CommonModule
+    CommonModule,
+    MatIcon,
+    MatDialogActions,
+    MatDialogContent
   ],
   templateUrl: './detalhes-cliente.component.html',
   styleUrl: './detalhes-cliente.component.scss'

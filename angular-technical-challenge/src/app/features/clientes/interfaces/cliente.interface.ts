@@ -7,3 +7,8 @@ export interface Cliente {
   dataCriacao: string;
   dataAtualizacao: string;
 }
+
+export interface ClienteFormData {
+  cliente?: Cliente;
+  isEdit: boolean;
+}
