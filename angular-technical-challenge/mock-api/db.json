@@ -1,0 +1,33 @@
+{
+  "clientes": [
+    {
+      "id": 1,
+      "nome": "João Silva",
+      "email": "joao.silva@email.com",
+      "telefone": "(11) 98888-7777",
+      "cpf": "123.456.789-00",
+      "dataCriacao": "2024-09-01T10:30:00Z",
+      "dataAtualizacao": "2024-09-01T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "nome": "Maria Oliveira",
+      "email": "maria.oliveira@email.com",
+      "telefone": "(21) 97777-6666",
+      "cnpj": "12.345.678/0001-99",
+      "dataCriacao": "2024-09-05T14:20:00Z",
+      "dataAtualizacao": "2024-09-07T16:45:00Z"
+    }
+  ],
+  "auth": {
+    "token": "fake-jwt-token-123"
+  },
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "admin123",
+      "email": "admin@gmail.com"
+    }
+  ]
+}
