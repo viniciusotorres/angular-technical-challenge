@@ -1,0 +1,31 @@
+<div class="principal-cliente-container">
+  <div class="header-section">
+    <div class="titulo-section">
+      <h1>Clientes</h1>
+      <p class="subtitle">Gerencie todos os seus clientes</p>
+    </div>
+
+    <div class="filtro-botao-container">
+      <app-filtro-clientes
+        (filtrar)="onFiltrar($event)"
+        (limparFiltro)="onLimparFiltro()">
+      </app-filtro-clientes>
+      <button mat-raised-button color="primary" >
+        <mat-icon>add</mat-icon>
+        Cadastrar Cliente
+      </button>
+
+    </div>
+  </div>
+
+
+  <div class="lista-section">
+    <app-lista-clientes
+      #listaClientes
+      [termoPesquisa]="termoPesquisa"
+      (editarItem)="editar($event)"
+      (deletarItem)="deletar($event)"
+      (detalharItem)="detalhar($event)">
+    </app-lista-clientes>
+  </div>
+</div>

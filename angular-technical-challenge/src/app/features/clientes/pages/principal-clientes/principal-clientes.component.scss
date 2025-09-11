@@ -1,0 +1,115 @@
+.principal-cliente-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    .titulo-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      h1 {
+        margin: 0;
+        color: #333;
+        font-size: 28px;
+        font-weight: 600;
+      }
+
+      .subtitle {
+        color: #666;
+        font-size: 14px;
+        margin-top: 4px;
+      }
+    }
+
+    .filtro-botao-container {
+      display: flex;
+      flex-direction: column;
+      align-items: end;
+      gap: 12px;
+
+      app-filtro-clientes {
+        flex: 1 1 auto;
+        .filtro-container {
+          margin: 0;
+          width: 100%;
+        }
+      }
+
+      button {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+
+        mat-icon {
+          margin-right: 8px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-section {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+
+      .filtro-botao-container {
+        flex-direction: column;
+        align-items: stretch;
+
+        button {
+          width: 100%;
+          justify-content: center;
+          margin-top: 8px;
+        }
+      }
+    }
+  }
+
+
+  .lista-section {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .principal-cliente-container {
+    padding: 10px;
+
+    .header-section {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 15px;
+
+      .filtro-section {
+        min-width: auto;
+
+        app-filtro-clientes {
+          .filtro-container {
+            margin: 0;
+          }
+        }
+
+        .adicionar-btn-container {
+          justify-content: flex-start;
+        }
+      }
+    }
+
+    .lista-section {
+      padding: 15px;
+    }
+  }
+}

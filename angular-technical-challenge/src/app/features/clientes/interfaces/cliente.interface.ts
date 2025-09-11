@@ -3,7 +3,6 @@ export interface Cliente {
   nome: string;
   email: string;
   telefone: string;
-  cpf?: string;
   cnpj?: string;
   dataCriacao: string;
   dataAtualizacao: string;
