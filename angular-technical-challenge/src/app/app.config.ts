@@ -4,13 +4,14 @@ import {provideRouter, withComponentInputBinding, withHashLocation} from '@angul
 import { routes } from './app.routes';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import {provideAnimations} from "@angular/platform-browser/animations";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptors } from '@angular/common/http';
+import {authInterceptor} from "./core/interceptor/auth.interceptor";
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withComponentInputBinding(), withHashLocation()),
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withInterceptors([authInterceptor])),
     provideAnimationsAsync(),
-    provideAnimations()
+    provideAnimations(),
 ]};

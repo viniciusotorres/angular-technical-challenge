@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CadastroClienteComponent } from './cadastro-cliente.component';
+import { NotFoundCommonComponent } from './not-found-common.component';
 
-describe('CadastroClienteComponent', () => {
-  let component: CadastroClienteComponent;
-  let fixture: ComponentFixture<CadastroClienteComponent>;
+describe('NotFoundCommonComponent', () => {
+  let component: NotFoundCommonComponent;
+  let fixture: ComponentFixture<NotFoundCommonComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CadastroClienteComponent]
+      imports: [NotFoundCommonComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(CadastroClienteComponent);
+    fixture = TestBed.createComponent(NotFoundCommonComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

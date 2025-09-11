@@ -32,7 +32,7 @@ describe('BaseService', () => {
         { id: 2, nome: 'Item 2' }
       ];
 
-      service.listar('items').subscribe(data => {
+      service.listar().subscribe(data => {
         expect(data.length).toBe(2);
         expect(data).toEqual(mockData);
       });
@@ -47,7 +47,7 @@ describe('BaseService', () => {
     it('deve retornar um item por ID', () => {
       const mockItem: MockItem = { id: 1, nome: 'Item 1' };
 
-      service.buscarPorId('items', 1).subscribe(data => {
+      service.buscarPorId( 1).subscribe(data => {
         expect(data).toEqual(mockItem);
       });
 
@@ -61,7 +61,7 @@ describe('BaseService', () => {
     it('deve cadastrar um novo item', () => {
       const newItem: MockItem = { id: 3, nome: 'Item 3' };
 
-      service.cadastrar('items', newItem).subscribe(data => {
+      service.cadastrar( newItem).subscribe(data => {
         expect(data).toEqual(newItem);
       });
 
@@ -76,7 +76,7 @@ describe('BaseService', () => {
     it('deve atualizar um item existente', () => {
       const updatedItem: MockItem = { id: 1, nome: 'Item Atualizado' };
 
-      service.atualizar('items', 1, updatedItem).subscribe(data => {
+      service.atualizar( 1, updatedItem).subscribe(data => {
         expect(data).toEqual(updatedItem);
       });
 
@@ -89,7 +89,7 @@ describe('BaseService', () => {
 
   describe('#deletar', () => {
     it('deve deletar um item por ID', () => {
-      service.deletar('items', 1).subscribe(data => {
+      service.deletar( 1).subscribe(data => {
         expect(data).toBeNull();
       });
 

@@ -26,8 +26,8 @@ describe('ClienteService', () => {
   describe('#listarClientes', () => {
     it('deve retornar uma lista de clientes', () => {
       const mockClientes: Cliente[] = [
-        { id: 1, nome: 'João', email: 'joao@email.com', telefone: '111111', cpf: '123', dataCriacao: '2025-01-01', dataAtualizacao: '2025-01-01' },
-        { id: 2, nome: 'Maria', email: 'maria@email.com', telefone: '222222', cpf: '456', dataCriacao: '2025-01-02', dataAtualizacao: '2025-01-02' }
+        { id: 1, nome: 'João', email: 'joao@email.com', telefone: '111111', cnpj: '123', dataCriacao: '2025-01-01', dataAtualizacao: '2025-01-01' },
+        { id: 2, nome: 'Maria', email: 'maria@email.com', telefone: '222222', cnpj: '456', dataCriacao: '2025-01-02', dataAtualizacao: '2025-01-02' }
       ];
 
       service.listarClientes().subscribe(data => {
@@ -42,7 +42,7 @@ describe('ClienteService', () => {
 
   describe('#buscarClientePorId', () => {
     it('deve retornar um cliente pelo id', () => {
-      const mockCliente: Cliente = { id: 1, nome: 'João', email: 'joao@email.com', telefone: '111111', cpf: '123', dataCriacao: '2025-01-01', dataAtualizacao: '2025-01-01' };
+      const mockCliente: Cliente = { id: 1, nome: 'João', email: 'joao@email.com', telefone: '111111', cnpj: '123', dataCriacao: '2025-01-01', dataAtualizacao: '2025-01-01' };
 
       service.buscarClientePorId(1).subscribe(data => {
         expect(data).toEqual(mockCliente);
@@ -56,7 +56,7 @@ describe('ClienteService', () => {
 
   describe('#cadastrarCliente', () => {
     it('deve criar um novo cliente', () => {
-      const newCliente: Cliente = { id: 3, nome: 'Ana', email: 'ana@email.com', telefone: '333333', cpf: '789', dataCriacao: '2025-01-03', dataAtualizacao: '2025-01-03' };
+      const newCliente: Cliente = { id: 3, nome: 'Ana', email: 'ana@email.com', telefone: '333333', cnpj: '789', dataCriacao: '2025-01-03', dataAtualizacao: '2025-01-03' };
 
       service.cadastrarCliente(newCliente).subscribe(data => {
         expect(data).toEqual(newCliente);
@@ -71,7 +71,7 @@ describe('ClienteService', () => {
 
   describe('#atualizarCliente', () => {
     it('deve atualizar um cliente existente', () => {
-      const updatedCliente: Cliente = { id: 1, nome: 'João Atualizado', email: 'joao@email.com', telefone: '111111', cpf: '123', dataCriacao: '2025-01-01', dataAtualizacao: '2025-01-05' };
+      const updatedCliente: Cliente = { id: 1, nome: 'João Atualizado', email: 'joao@email.com', telefone: '111111', cnpj: '123', dataCriacao: '2025-01-01', dataAtualizacao: '2025-01-05' };
 
       service.atualizarCliente(1, updatedCliente).subscribe(data => {
         expect(data).toEqual(updatedCliente);

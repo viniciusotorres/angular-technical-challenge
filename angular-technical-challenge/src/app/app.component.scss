@@ -1,0 +1,49 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+mat-nav-list a.mat-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  min-height: 36px;
+}
+
+mat-nav-list mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.custom-sidenav {
+  width: 180px !important;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.outlet-wrapper {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  min-width: 0;
+}
+

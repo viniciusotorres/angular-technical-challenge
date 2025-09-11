@@ -1,52 +1,25 @@
 {
   "clientes": [
     {
-      "id": 1,
-      "nome": "João Silva",
-      "email": "joao.silva@email.com",
-      "telefone": "(11) 98888-7777",
-      "cnpj": "12.345.678/0001-99",
-      "dataCriacao": "2024-09-01T10:30:00Z",
-      "dataAtualizacao": "2024-09-01T10:30:00Z"
-    },
-    {
-      "id": 2,
-      "nome": "Maria Oliveira",
-      "email": "maria.oliveira@email.com",
-      "telefone": "(21) 97777-6666",
-      "cnpj": "12.345.678/0001-99",
-      "dataCriacao": "2024-09-05T14:20:00Z",
-      "dataAtualizacao": "2024-09-07T16:45:00Z"
-    },
-    {
-      "id": 3,
-      "nome": "Carlos Pereira",
-      "email": "carlos.pereira@email.com",
-      "telefone": "(31) 96666-5555",
-      "cnpj": "98.765.432/0001-12",
-      "dataCriacao": "2024-09-08T09:15:00Z",
-      "dataAtualizacao": "2024-09-09T11:10:00Z"
-    },
-    {
-      "id": 4,
-      "nome": "Ana Costa",
+      "nome": "Ana Costa A",
       "email": "ana.costa@email.com",
       "telefone": "(41) 95555-4444",
       "cnpj": "87.654.321/0001-23",
-      "dataCriacao": "2024-09-10T13:50:00Z",
-      "dataAtualizacao": "2024-09-11T15:30:00Z"
+      "id": "4",
+      "dataCriacao": "10/09/2024, 10:50",
+      "dataAtualizacao": "2025-09-11T23:49:24.800Z"
     },
     {
-      "id": 5,
-      "nome": "Fernando Lima",
+      "nome": "Fernando Lima Torres",
       "email": "fernando.lima@email.com",
       "telefone": "(51) 94444-3333",
       "cnpj": "76.543.210/0001-34",
-      "dataCriacao": "2024-09-12T08:40:00Z",
-      "dataAtualizacao": "2024-09-13T10:25:00Z"
+      "id": "5",
+      "dataCriacao": "12/09/2024, 05:40",
+      "dataAtualizacao": "2025-09-11T23:15:18.704Z"
     },
     {
-      "id": 6,
+      "id": "6",
       "nome": "Beatriz Rocha",
       "email": "beatriz.rocha@email.com",
       "telefone": "(61) 93333-2222",
@@ -60,7 +33,7 @@
   },
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "username": "admin",
       "password": "admin123",
       "email": "admin@gmail.com"
