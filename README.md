@@ -34,6 +34,16 @@ npm run json-server  # Inicia a API fake (porta 3000)
 npm test          # Executa testes unitários com cobertura
 ```
 
+# Cobertura dos Testes Unitários
+
+O projeto possui uma cobertura de testes unitários robusta, conforme os resultados mais recentes:
+
+- **Statements:** 97.25% (319/328)
+- **Branches:** 86.66% (91/105)
+- **Functions:** 99.23% (130/131)
+- **Lines:** 97.8% (312/319)
+
+Esses números demonstram o compromisso com a qualidade e a confiabilidade do código.
 
 ## Informações Técnicas
 
