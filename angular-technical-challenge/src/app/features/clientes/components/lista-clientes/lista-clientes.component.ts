@@ -9,13 +9,13 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
-import {MatButtonToggle} from "@angular/material/button-toggle";
-import {MatIcon} from "@angular/material/icon";
-import {TableCommonComponent} from '../../../../shared/components/table-common/table-common.component';
-import {ClienteService} from "../../services/cliente/cliente.service";
-import {Cliente} from "../../interfaces/cliente.interface";
-import {MatTableDataSource} from "@angular/material/table";
-import {MatSort} from "@angular/material/sort";
+import { MatButtonToggle } from "@angular/material/button-toggle";
+import { MatIcon } from "@angular/material/icon";
+import { TableCommonComponent } from '../../../../shared/components/table-common/table-common.component';
+import { ClienteService } from "../../services/cliente/cliente.service";
+import { Cliente } from "../../interfaces/cliente.interface";
+import { MatTableDataSource } from "@angular/material/table";
+import { MatSort } from "@angular/material/sort";
 
 @Component({
   selector: 'app-lista-clientes',
@@ -100,7 +100,7 @@ export class ListaClientesComponent implements OnInit, AfterViewInit, OnChanges 
     });
   }
 
-  private aplicarFiltro(): void {
+  public aplicarFiltro(): void {
     if (!this.termoPesquisa || this.termoPesquisa.trim() === '') {
       this.dataSource.data = this.clientesOriginais;
     } else {
@@ -115,6 +115,9 @@ export class ListaClientesComponent implements OnInit, AfterViewInit, OnChanges 
       );
 
       this.dataSource.data = clientesFiltrados;
+    }
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
     }
   }
 

@@ -6,6 +6,8 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import {provideAnimations} from "@angular/platform-browser/animations";
 import {provideHttpClient, withInterceptors } from '@angular/common/http';
 import {authInterceptor} from "./core/interceptor/auth.interceptor";
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { getBrPaginatorIntl } from './shared/services/traducao/traducao';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,4 +16,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideAnimationsAsync(),
     provideAnimations(),
+    {
+      provide: MatPaginatorIntl,
+      useValue: getBrPaginatorIntl()
+    }
 ]};
