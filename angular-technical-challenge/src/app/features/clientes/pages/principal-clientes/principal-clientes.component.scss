@@ -8,7 +8,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    height: 5rem;
+    position: relative;
+    z-index: 2;
+    background: #fff;
 
     .titulo-section {
       h1 {
@@ -24,7 +26,6 @@
         font-weight: 400;
       }
     }
-
 
     .filtro-center {
       flex: 1 1 0;
@@ -51,62 +52,47 @@
       flex-direction: column;
       align-items: stretch;
       gap: 16px;
+      padding-bottom: 10px;
 
       .filtro-center {
         justify-content: stretch;
+        width: 100%;
+        min-width: 0;
       }
 
       button {
         width: 100%;
         justify-content: center;
+        margin-top: 8px;
       }
     }
   }
 
-
-  @media (max-width: 900px) {
-    .header-section {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 18px;
-
-      .filtro-botao-container {
-        button {
-          width: 100%;
-          margin-top: 8px;
-          margin-bottom: 8px;
-        }
-      }
-    }
-  }
-}
-
-@media (max-width: 768px) {
-  .principal-cliente-container {
+  @media (max-width: 768px) {
     padding: 10px;
 
     .header-section {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 15px;
+      gap: 12px;
+      padding-bottom: 8px;
 
-      .filtro-section {
-        min-width: auto;
-
-        app-filtro-clientes {
-          .filtro-container {
-            margin: 0;
-          }
+      .titulo-section {
+        h1 {
+          font-size: 18px;
         }
-
-        .adicionar-btn-container {
-          justify-content: flex-start;
+        .subtitle {
+          font-size: 11px;
         }
       }
-    }
 
-    .lista-section {
-      padding: 15px;
+      .filtro-center {  
+        width: 100%;
+        min-width: 0;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 8px;
+      }
     }
   }
 }

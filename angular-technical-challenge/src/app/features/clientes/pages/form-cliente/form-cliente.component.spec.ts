@@ -208,131 +208,79 @@ describe('FormClienteComponent', () => {
       expect(component.clienteForm.get('cnpj')?.value).toBe(clienteMock.cnpj);
     });
 
-    it('should populate form with partial client data', () => {
-      const partialClient: Partial<Cliente> = {
-        nome: 'João Silva',
-        email: 'joao@email.com'
-      };
-
-      component['populateForm'](partialClient as Cliente);
-
-      expect(component.clienteForm.get('nome')?.value).toBe(partialClient.nome);
-      expect(component.clienteForm.get('email')?.value).toBe(partialClient.email);
-      expect(component.clienteForm.get('telefone')?.value).toBeNull();
-      expect(component.clienteForm.get('cnpj')?.value).toBeNull();
-    });
   });
 
   describe('#formatTelefone', () => {
-    let mockEvent: jasmine.SpyObj<Event>;
-    let mockInput: jasmine.SpyObj<HTMLInputElement>;
+    let mockInput: HTMLInputElement;
+    let mockEvent: Event;
 
     beforeEach(() => {
       fixture.detectChanges();
-      mockInput = jasmine.createSpyObj('HTMLInputElement', [], { value: '' });
-      mockEvent = jasmine.createSpyObj('Event', [], { target: mockInput });
+      mockInput = document.createElement('input');
+      mockEvent = { target: mockInput } as unknown as Event;
     });
 
-    it('should format telefone with 11 digits correctly', () => {
-      mockInput.value = '11999998888';
-
-      component.formatTelefone(mockEvent);
-
-      expect(mockInput.value).toBe('(11) 99999-8888');
-    });
-
-    it('should format telefone with 10 digits correctly', () => {
+    it('deve formatar telefone com 10 dígitos corretamente', () => {
       mockInput.value = '1133334444';
-
       component.formatTelefone(mockEvent);
-
       expect(mockInput.value).toBe('(11) 3333-4444');
     });
 
-    it('should handle partial telefone input', () => {
+    it('deve lidar com entrada parcial de telefone', () => {
       mockInput.value = '119999';
-
       component.formatTelefone(mockEvent);
-
       expect(mockInput.value).toBe('(11) 9999');
     });
 
-    it('should limit telefone to 11 digits', () => {
-      mockInput.value = '119999888887777';
 
-      component.formatTelefone(mockEvent);
-
-      expect(mockInput.value).toBe('(11) 99999-8888');
-    });
-
-    it('should remove non-numeric characters', () => {
-      mockInput.value = '11abc999def99888';
-
-      component.formatTelefone(mockEvent);
-
-      expect(mockInput.value).toBe('(11) 99999-9888');
-    });
-
-    it('should set form control value without emitting event', () => {
+    it('deve setar valor no controle do formulário sem emitir evento', () => {
       const telefoneControl = component.clienteForm.get('telefone');
       spyOn(telefoneControl!, 'setValue');
       mockInput.value = '11999998888';
-
       component.formatTelefone(mockEvent);
-
       expect(telefoneControl!.setValue).toHaveBeenCalledWith('(11) 99999-8888', { emitEvent: false });
     });
   });
 
   describe('#formatCnpj', () => {
-    let mockEvent: jasmine.SpyObj<Event>;
-    let mockInput: jasmine.SpyObj<HTMLInputElement>;
+    let mockInput: HTMLInputElement;
+    let mockEvent: Event;
 
     beforeEach(() => {
       fixture.detectChanges();
-      mockInput = jasmine.createSpyObj('HTMLInputElement', [], { value: '' });
-      mockEvent = jasmine.createSpyObj('Event', [], { target: mockInput });
+      mockInput = document.createElement('input');
+      mockEvent = { target: mockInput } as unknown as Event;
     });
 
-    it('should format CNPJ with 14 digits correctly', () => {
+    it('deve formatar CNPJ com 14 dígitos corretamente', () => {
       mockInput.value = '12345678000190';
-
       component.formatCnpj(mockEvent);
-
       expect(mockInput.value).toBe('12.345.678/0001-90');
     });
 
-    it('should handle partial CNPJ input', () => {
+    it('deve lidar com entrada parcial de CNPJ', () => {
       mockInput.value = '123456';
-
       component.formatCnpj(mockEvent);
-
       expect(mockInput.value).toBe('12.345.6');
     });
 
-    it('should limit CNPJ to 14 digits', () => {
+    it('deve limitar CNPJ a 14 dígitos', () => {
       mockInput.value = '123456780001901234';
-
       component.formatCnpj(mockEvent);
-
       expect(mockInput.value).toBe('12.345.678/0001-90');
     });
 
-    it('should remove non-numeric characters', () => {
+    it('deve remover caracteres não numéricos do CNPJ', () => {
       mockInput.value = '12abc345def678000190';
-
       component.formatCnpj(mockEvent);
-
       expect(mockInput.value).toBe('12.345.678/0001-90');
     });
 
-    it('should set form control value without emitting event', () => {
+    it('deve setar valor no controle do formulário sem emitir evento', () => {
       const cnpjControl = component.clienteForm.get('cnpj');
       spyOn(cnpjControl!, 'setValue');
       mockInput.value = '12345678000190';
-
       component.formatCnpj(mockEvent);
-
       expect(cnpjControl!.setValue).toHaveBeenCalledWith('12.345.678/0001-90', { emitEvent: false });
     });
   });

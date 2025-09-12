@@ -34,7 +34,7 @@ describe('ClienteService', () => {
         expect(data).toEqual(mockClientes);
       });
 
-      const req = httpMock.expectOne(`${apiUrl}/clientes`);
+  const req = httpMock.expectOne(`${apiUrl}`);
       expect(req.request.method).toBe('GET');
       req.flush(mockClientes);
     });
@@ -48,7 +48,7 @@ describe('ClienteService', () => {
         expect(data).toEqual(mockCliente);
       });
 
-      const req = httpMock.expectOne(`${apiUrl}/cliente/1`);
+  const req = httpMock.expectOne(`${apiUrl}/1`);
       expect(req.request.method).toBe('GET');
       req.flush(mockCliente);
     });
@@ -62,7 +62,7 @@ describe('ClienteService', () => {
         expect(data).toEqual(newCliente);
       });
 
-      const req = httpMock.expectOne(`${apiUrl}/cliente`);
+  const req = httpMock.expectOne(`${apiUrl}`);
       expect(req.request.method).toBe('POST');
       expect(req.request.body).toEqual(newCliente);
       req.flush(newCliente);
@@ -77,7 +77,7 @@ describe('ClienteService', () => {
         expect(data).toEqual(updatedCliente);
       });
 
-      const req = httpMock.expectOne(`${apiUrl}/cliente/1`);
+  const req = httpMock.expectOne(`${apiUrl}/1`);
       expect(req.request.method).toBe('PUT');
       expect(req.request.body).toEqual(updatedCliente);
       req.flush(updatedCliente);
@@ -90,7 +90,7 @@ describe('ClienteService', () => {
         expect(data).toBeNull();
       });
 
-      const req = httpMock.expectOne(`${apiUrl}/cliente/1`);
+  const req = httpMock.expectOne(`${apiUrl}/1`);
       expect(req.request.method).toBe('DELETE');
       req.flush(null);
     });

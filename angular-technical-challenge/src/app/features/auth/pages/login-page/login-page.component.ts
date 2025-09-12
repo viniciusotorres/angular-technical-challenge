@@ -81,7 +81,6 @@ export class LoginPageComponent {
   private onLoginError(err: any) {
     console.error('Erro inesperado:', err);
     this.snackBar.open('Erro inesperado', 'Fechar', { duration: 3000 });
-    alert('Erro inesperado ao realizar login');
   }
 }
 
