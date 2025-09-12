@@ -22,20 +22,8 @@ export class LoginPageComponent {
   }
 
   ngOnInit() {
-    this.testarRequisicaoSemToken();
   }
 
-  testarRequisicaoSemToken() {
-    console.log('🔴 Testando requisição SEM token...');
-    this.clienteService.listarClientes().subscribe({
-      next: (clientes) => {
-        console.log('✅ GET /clientes funcionou (rota pública):', clientes);
-      },
-      error: (error) => {
-        console.error('❌ Erro na requisição:', error);
-      }
-    });
-  }
 
   login(credentials: CredencialLogin) {
     this.verifyUser({
