@@ -45,6 +45,11 @@ O projeto possui uma cobertura de testes unitários robusta, conforme os resulta
 
 Esses números demonstram o compromisso com a qualidade e a confiabilidade do código.
 
+# Acesso ao sistema
+
+- **Email** admin@gmail.com
+- **Senha:** admin123
+
 ## Informações Técnicas
 
 - **Angular:** 18+
